@@ -1,0 +1,33 @@
+title: Unusual Browser-Initiated Shell or Download Utility
+id: f3bd55f5-491a-4ab6-a421-a55a6b8a8be7
+status: experimental
+description: >
+  Broad behavioral signal of suspicious browser-child process creation.
+  Related to observed post-compromise BlueMoon activity. Not a CVE signature.
+references:
+  - https://www.proofpoint.com/us/blog/threat-insight/once-bluemoon-multiple-state-aligned-threat-actors-rapidly-adopt-novel-exploit
+  - https://www.volexity.com/blog/2026/09/09/mind-the-patch-gap-multiple-chinese-threat-actors-chain-0-day-exploits-in-chrome-windows/
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  parent:
+    ParentImage|endswith:
+      - '\chrome.exe'
+      - '\msedge.exe'
+      - '\brave.exe'
+  child:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\curl.exe'
+      - '\bitsadmin.exe'
+  condition: parent and child
+falsepositives:
+  - Legitimate enterprise browser automation
+  - Developer/test browser launchers
+level: medium
+tags:
+  - attack.execution
+  - attack.t1059
