@@ -10,12 +10,12 @@ Defensive write-up and reference bundle for the 2026 BlueMoon Chrome-to-Windows 
 - `artifacts/reproduction_summary.md` — Task 2 safe checks, test notes, and redacted evidence slots
 - `report/task3_boundary_analysis.md` — Task 3 trust boundaries, prerequisites, and telemetry mapping
 - `detections/task4_detection_and_response.md` — Task 4 detection rules, collectors, tuning, and IR priorities
-- `reference-repo/` — extracted files from `BlueMoon-Windows-Exploit-Chain-main.zip` (flattened so `tools/`, `tests/`, `docs/`, `src/`, `collect/`, `detection/`, and `fixtures/` sit directly inside it)
+- `reference-repo/BlueMoon-Windows-Exploit-Chain-main/` — extracted files from `BlueMoon-Windows-Exploit-Chain-main.zip` (`tools/`, `tests/`, `docs/`, `src/`, `collect/`, `detection/`, and `fixtures/`)
 
 ## Quick Reviewer Checks
 
-1. Confirm `reference-repo/tools/hunt_chain.py` and `reference-repo/tests/test_hunt_chain.py` are directly under `reference-repo/`.
+1. Confirm `reference-repo/BlueMoon-Windows-Exploit-Chain-main/tools/hunt_chain.py` and `reference-repo/BlueMoon-Windows-Exploit-Chain-main/tests/test_hunt_chain.py` are present.
 2. Run the offline unit tests (expect an import mismatch unless patched—see `limitations.md`):
    ```bash
-   python -m unittest discover -s reference-repo/tests -v
+   PYTHONPATH=reference-repo/BlueMoon-Windows-Exploit-Chain-main python -m unittest discover -s reference-repo/BlueMoon-Windows-Exploit-Chain-main/tests -v
    ```
